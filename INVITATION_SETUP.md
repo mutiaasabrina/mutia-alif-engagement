@@ -27,6 +27,14 @@ Keep existing entries when adding more people. Close `generated-invitations.csv`
 node --env-file=.env.local scripts/create-invitations.mjs
 ```
 
+To have the CSV update automatically whenever you save `guests.json`, start the watcher once from this folder and leave its terminal open:
+
+```powershell
+npm run guests:watch
+```
+
+The watcher also saves each new invitation to Supabase. Press `Ctrl+C` when you are done managing guests. Keep `generated-invitations.csv` closed in Excel while it updates.
+
 The script creates random private links, stores their token hashes in the engagement table, and writes a CSV with guest name, phone, personal link, prefilled message, and WhatsApp URL. There is no PIN in the invitation or guest message. To create public links after deploying, set `INVITATION_BASE_URL` in `.env.local` to the engagement Vercel domain before running the script. If a CSV already exists from before the separate table was created, run the script once to copy those engagement links into the new table without changing their URLs.
 
 To refresh only existing WhatsApp links without creating new invite records:
