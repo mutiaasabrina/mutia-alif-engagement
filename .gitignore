@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+.DS_Store
+
+guests.json
+generated-invitations.csv
+.env.local
+.vercel
